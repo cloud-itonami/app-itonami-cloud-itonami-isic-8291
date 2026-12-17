@@ -1,22 +1,16 @@
-export {
-  assembleDossier,
-  evaluateDisclosure,
-  revokeEntitlement,
-  sealLedgerEntry,
-  submitCorrection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CorrectionRequest,
-  DisclosurePolicy,
-  DossierRecord,
-  LicensedEntitlement,
-  SourceProvenance,
+  RepositoryAnchor,
+  Isic8291ConceptNode,
+  Isic8291CrosswalkEdge,
+  Isic8291Receipt,
+  Isic8291SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
