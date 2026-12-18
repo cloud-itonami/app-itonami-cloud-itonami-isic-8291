@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace evaluateDisclosure {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceFloor: {
-      displayName: 'ConfidenceFloor';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,10 +29,10 @@ export namespace evaluateDisclosure {
       nullable: false;
       type: 'timestamp';
     };
-    dossierId: {
-      displayName: 'DossierId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -47,35 +53,35 @@ export namespace evaluateDisclosure {
       nullable: false;
       type: 'string';
     };
-    highStakesGateEnabled: {
-      displayName: 'HighStakesGateEnabled';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    policyId: {
-      displayName: 'PolicyId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    policyName: {
-      displayName: 'PolicyName';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    scopeGateEnabled: {
-      displayName: 'ScopeGateEnabled';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    sourceBasisRequired: {
-      displayName: 'SourceBasisRequired';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +98,16 @@ export namespace evaluateDisclosure {
   };
 
   /**
-   * Run the six-check disclosure governor pipeline (scope-gate, source-basis, licensed-disclosure, confidence-floor, high-stakes-gate, correction-escalation) against a dossier and emit
+   * Record a verified crosswalk edge from ISIC-8291.
    */
   export interface Params {
-    readonly confidenceFloor?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dossierId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace evaluateDisclosure {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly highStakesGateEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly policyId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scopeGateEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceBasisRequired: ActionParam.PrimitiveType<'boolean'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace evaluateDisclosure {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the six-check disclosure governor pipeline (scope-gate, source-basis, licensed-disclosure, confidence-floor, high-stakes-gate, correction-escalation) against a dossier and emit
+     * Record a verified crosswalk edge from ISIC-8291.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: evaluateDisclosure.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<evaluateDisclosure.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run the six-check disclosure governor pipeline (scope-gate, source-basis, licensed-disclosure, confidence-floor, high-stakes-gate, correction-escalation) against a dossier and emit
+ * Record a verified crosswalk edge from ISIC-8291.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidenceFloor]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dossierId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [highStakesGateEnabled]
- * @param {ActionParam.PrimitiveType<"string">} policyId
- * @param {ActionParam.PrimitiveType<"string">} policyName
- * @param {ActionParam.PrimitiveType<"boolean">} scopeGateEnabled
- * @param {ActionParam.PrimitiveType<"boolean">} sourceBasisRequired
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface evaluateDisclosure extends ActionDefinition<evaluateDisclosure.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'evaluateDisclosure';
-    description: 'Run the six-check disclosure governor pipeline (scope-gate, source-basis, licensed-disclosure, confidence-floor, high-stakes-gate, correction-escalation) against a dossier and emit';
-    displayName: 'Evaluate Disclosure';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-8291.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DisclosurePolicy: {
+      Isic8291CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: evaluateDisclosure.ParamsDefinition;
-    rid: 'ri.action.evaluate-disclosure';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'evaluate-disclosure';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: evaluateDisclosure.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'evaluateDisclosure';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'evaluate-disclosure';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const evaluateDisclosure: evaluateDisclosure = {
-  apiName: 'evaluateDisclosure',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'evaluate-disclosure',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

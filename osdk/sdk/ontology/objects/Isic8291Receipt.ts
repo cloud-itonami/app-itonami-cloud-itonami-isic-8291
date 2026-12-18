@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DossierRecord } from './DossierRecord.js';
+import type { Isic8291SchemeEntry } from './Isic8291SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SourceProvenance {
+export namespace Isic8291Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dossierId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRetrievedAt'
-    | 'licenseType'
-    | 'provenanceId'
-    | 'reliabilityRating'
-    | 'retrievalMethod'
-    | 'sourceName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly dossierRecord: $SingleLinkAccessor<DossierRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8291SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DossierId'
+     *   display name: 'CreatedAt'
      */
-    readonly dossierId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +70,39 @@ export namespace SourceProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'LastRetrievedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRetrievedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly provenanceId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReliabilityRating'
+     *   display name: 'RootCid'
      */
-    readonly reliabilityRating: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalMethod'
+     *   display name: 'SchemeEntryId'
      */
-    readonly retrievalMethod: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceName'
+     *   display name: 'StorageBackend'
      */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace SourceProvenance {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SourceProvenance, SourceProvenance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8291Receipt, Isic8291Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourceProvenance.Props = keyof SourceProvenance.Props,
-  > = $Osdk.Instance<SourceProvenance, OPTIONS, K>;
+    K extends keyof Isic8291Receipt.Props = keyof Isic8291Receipt.Props,
+  > = $Osdk.Instance<Isic8291Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourceProvenance.Props = keyof SourceProvenance.Props,
+    K extends keyof Isic8291Receipt.Props = keyof Isic8291Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SourceProvenance extends $ObjectTypeDefinition {
+export interface Isic8291Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SourceProvenance';
-  primaryKeyApiName: 'provenanceId';
+  apiName: 'Isic8291Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SourceProvenance.ObjectSet;
-    props: SourceProvenance.Props;
-    linksType: SourceProvenance.Links;
-    strictProps: SourceProvenance.StrictProps;
-    requiredProps: 'provenanceId';
-    apiName: 'SourceProvenance';
-    description: 'Metadata about a data source contributing to a dossier, including licensing terms, retrieval method, and reliability rating.';
-    displayName: 'Source Provenance';
+    objectSet: Isic8291Receipt.ObjectSet;
+    props: Isic8291Receipt.Props;
+    linksType: Isic8291Receipt.Links;
+    strictProps: Isic8291Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8291Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8291.';
+    displayName: 'ISIC-8291 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface SourceProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dossierRecord: $ObjectMetadata.Link<DossierRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8291SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provenanceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DossierId'
-       */
-      dossierId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +205,39 @@ export interface SourceProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRetrievedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRetrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'ReceiptId'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      provenanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReliabilityRating'
+       *   display name: 'RootCid'
        */
-      reliabilityRating: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalMethod'
+       *   display name: 'SchemeEntryId'
        */
-      retrievalMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceName'
+       *   display name: 'StorageBackend'
        */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface SourceProvenance extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SourceProvenance';
+    rid: 'ri.Isic8291Receipt';
     status: 'ACTIVE';
-    titleProperty: 'provenanceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SourceProvenance = {
+export const Isic8291Receipt = {
   type: 'object',
-  apiName: 'SourceProvenance',
+  apiName: 'Isic8291Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provenanceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SourceProvenance',
+    rid: 'ri.Isic8291Receipt',
   },
-} satisfies SourceProvenance & { internalDoNotUseMetadata: { rid: string } } as SourceProvenance;
+} satisfies Isic8291Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8291Receipt;
